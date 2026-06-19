@@ -43,11 +43,13 @@ export function useExchangeRate() {
       const fromRate     = rates[fromCurrency];
       const toRate       = rates[toCurrency];
 
+
       if (!fromRate || !toRate) throw new Error("Unsupported currency.");
 
       const exchangeRate = toRate / fromRate;
       setRate(exchangeRate);
       setResult(parsed * exchangeRate);
+      
       setUpdatedAt(new Date());
     } catch (err) {
       setError(err.message || "Something went wrong. Try again.");
